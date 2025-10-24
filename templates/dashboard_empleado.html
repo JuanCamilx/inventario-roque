@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Panel Empleado{% endblock %}
+{% block content %}
+
+<h2>👤 Panel del Empleado</h2>
+
+<!-- Tarjetas de resumen (sin proveedores) -->
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>📦 Productos</h3>
+        <span>{{ stats.productos }}</span>
+    </div>
+    <div class="card">
+        <h3>📥 Entradas</h3>
+        <span>{{ stats.entradas }}</span>
+    </div>
+    <div class="card">
+        <h3>📤 Salidas</h3>
+        <span>{{ stats.salidas }}</span>
+    </div>
+</div>
+
+<div class="chart-container">
+    <h3>📋 Acciones Rápidas</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+        <a href="{{ url_for('entradas') }}" class="btn btn-primary">Registrar Entrada</a>
+        <a href="{{ url_for('salidas') }}" class="btn btn-primary">Registrar Salida</a>
+        <a href="{{ url_for('productos') }}" class="btn btn-success">Ver Productos</a>
+    </div>
+</div>
+
+{% endblock %}

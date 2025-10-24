@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Crear Usuario{% endblock %}
+{% block content %}
+<h2>Crear Usuario</h2>
+<form method="post">
+  <label>Nombre</label><br><input name="nombre" required><br>
+  <label>Contraseña</label><br><input name="clave" type="password" required><br>
+  <label>Rol</label><br>
+  <select name="rol_id">
+    {% for r in roles %}
+    <option value="{{ r.id }}">{{ r.nombre }}</option>
+    {% endfor %}
+  </select><br><br>
+  <button type="submit">Crear</button>
+</form>
+{% endblock %}

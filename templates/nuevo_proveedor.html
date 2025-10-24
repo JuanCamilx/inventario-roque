@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Agregar Proveedor{% endblock %}
+{% block content %}
+
+<h2>➕ Agregar Nuevo Proveedor</h2>
+
+<div class="form-container">
+    <form method="POST">
+        <div class="form-group">
+            <label for="nombre">Nombre del Proveedor:</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="contacto">Contacto:</label>
+            <input type="text" id="contacto" name="contacto" required>
+        </div>
+        
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn btn-primary">Guardar Proveedor</button>
+            <a href="{{ url_for('proveedores') }}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

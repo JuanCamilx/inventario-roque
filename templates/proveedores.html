@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Gestión de Proveedores{% endblock %}
+{% block content %}
+
+<h2>🏢 Gestión de Proveedores</h2>
+
+<div style="margin-bottom: 20px;">
+    <a href="{{ url_for('nuevo_proveedor') }}" class="btn btn-primary">➕ Agregar Proveedor</a>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Contacto</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for proveedor in proveedores %}
+            <tr>
+                <td>{{ proveedor.id }}</td>
+                <td>{{ proveedor.nombre }}</td>
+                <td>{{ proveedor.contacto }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

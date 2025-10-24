@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Crear Proveedor{% endblock %}
+{% block content %}
+<h2>Crear Proveedor</h2>
+<form method="post">
+  <label>Nombre</label><br><input name="nombre" required><br>
+  <label>Contacto</label><br><input name="contacto"><br><br>
+  <button type="submit">Crear</button>
+</form>
+{% endblock %}

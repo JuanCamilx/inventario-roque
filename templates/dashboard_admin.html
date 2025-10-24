@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Panel Administrador{% endblock %}
+{% block content %}
+
+<h2>🏠 Panel del Administrador</h2>
+
+<!-- Tarjetas de resumen -->
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>📦 Productos</h3>
+        <span>{{ stats.productos }}</span>
+    </div>
+    <div class="card">
+        <h3>🏢 Proveedores</h3>
+        <span>{{ stats.proveedores }}</span>
+    </div>
+    <div class="card">
+        <h3>📥 Entradas</h3>
+        <span>{{ stats.entradas }}</span>
+    </div>
+    <div class="card">
+        <h3>📤 Salidas</h3>
+        <span>{{ stats.salidas }}</span>
+    </div>
+</div>
+
+<!-- Acciones rápidas para admin -->
+<div class="chart-container">
+    <h3>🚀 Acciones Rápidas</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+        <a href="{{ url_for('nuevo_producto') }}" class="btn btn-primary">➕ Agregar Producto</a>
+        <a href="{{ url_for('nuevo_proveedor') }}" class="btn btn-primary">🏢 Agregar Proveedor</a>
+        <a href="{{ url_for('usuarios') }}" class="btn btn-success">👥 Gestionar Usuarios</a>
+        <a href="{{ url_for('entradas') }}" class="btn btn-success">📥 Registrar Entrada</a>
+    </div>
+</div>
+
+<!-- Gráfico estadístico -->
+<div class="chart-container">
+    <h3>📈 Productos con más stock</h3>
+    <div class="chart-wrapper">
+        <canvas id="graficoStock"></canvas>
+    </div>
+</div>
+
+<!-- Contenedor oculto para pasar datos a JavaScript -->
+<div id="chart-data" 
+     data-labels='{{ labels|tojson|safe }}' 
+     data-values='{{ data|tojson|safe }}'
+     style="display: none;"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Obtener datos del elemento HTML oculto
+        const chartData = document.getElementById('chart-data');
+        const labels = JSON.parse(chartData.dataset.labels);
+        const dataValues = JSON.parse(chartData.dataset.values);
+        
+        const ctx = document.getElementById('graficoStock');
+        
+        if (ctx && labels && dataValues) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Cantidad en Stock',
+                        data: dataValues,
+                        backgroundColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56',
+                            '#4BC0C0',
+                            '#9966FF'
+                        ],
+                        borderColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56',
+                            '#4BC0C0',
+                            '#9966FF'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+
+{% endblock %}

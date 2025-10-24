@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Crear Producto{% endblock %}
+{% block content %}
+<h2>Crear Producto</h2>
+<form method="post">
+  <label>Nombre</label><br><input name="nombre" required><br>
+  <label>Categoria</label><br><input name="categoria"><br>
+  <label>Stock</label><br><input name="stock" type="number" min="0" value="0"><br>
+  <label>Precio</label><br><input name="precio" type="number" step="0.01" value="0.00"><br><br>
+  <button type="submit">Crear</button>
+</form>
+{% endblock %}

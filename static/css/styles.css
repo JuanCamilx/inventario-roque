@@ -1,0 +1,51 @@
+:root {
+  --primary: #ffcc00;
+  --secondary: #fff8dc;
+  --bg: #fffdf3;
+  --text: #333;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  display: flex;
+  background-color: var(--bg);
+}
+
+/* Lateral */
+.sidebar {
+  width: 230px;
+  background: var(--primary);
+  min-height: 100vh;
+  padding-top: 30px;
+  position: fixed;
+  color: var(--text);
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+.sidebar h2 { text-align: center; color: #000; margin-bottom: 20px; }
+.sidebar a {
+  display: block; padding: 12px 25px; color: #000; text-decoration: none; font-weight: 600;
+  transition: 0.2s;
+}
+.sidebar a:hover { background: #fff7c0; border-left: 5px solid #000; }
+
+main { margin-left: 230px; padding: 30px; width: 100%; }
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.card {
+  background: white; border-radius: 10px; padding: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center;
+}
+.card h3 { margin: 0; color: #666; }
+.card span { font-size: 28px; font-weight: bold; color: var(--primary); }
+
+.flashes li {
+  list-style: none; padding: 10px; margin: 10px 0; border-radius: 5px;
+}
+.success { background: #d4edda; }
+.danger  { background: #f8d7da; }
+.info    { background: #fff3cd; }

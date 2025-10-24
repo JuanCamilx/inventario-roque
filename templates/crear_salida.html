@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Crear Salida{% endblock %}
+{% block content %}
+<h2>Registrar Salida</h2>
+<form method="post">
+  <label>Producto</label><br>
+  <select name="producto_id" required>
+    {% for p in productos %}
+    <option value="{{ p.id }}">{{ p.nombre }} (Stock: {{ p.stock }})</option>
+    {% endfor %}
+  </select><br>
+  <label>Cantidad</label><br><input name="cantidad" type="number" min="1" required><br>
+  <label>Fecha (YYYY-MM-DD)</label><br><input name="fecha" type="date"><br><br>
+  <button type="submit">Registrar</button>
+</form>
+{% endblock %}
